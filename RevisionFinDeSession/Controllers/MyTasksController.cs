@@ -25,6 +25,7 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches/Create
         public IActionResult Create()
         {
+            ViewBag.Projet = new SelectList(_context.Projects .OrderBy(p => p.Name).ToList(), "Id", "Name");
             return View();
         }
 
