@@ -3,12 +3,12 @@
 
 ### using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace RevisionFinDeSession.Models
-{
-    public class MyTaskViewModel
-    {
-        public MyTask MyTask { get; set; }
+### namespace RevisionFinDeSession.Models
+### {
+   ### public class MyTaskViewModel
+  ##  {
+      ###  public MyTask MyTask { get; set; }
 
-        public SelectList Projects { get; set; }
-    }
-}
+      ###  public SelectList Projects { get; set; }
+  ### }
+### }
