@@ -43,15 +43,12 @@ namespace RevisionFinDeSession.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("nvarchar(64)");
 
-                    b.Property<int>("ProjectsId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ProjetId")
+                    b.Property<int>("ProjectId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ProjectsId");
+                    b.HasIndex("ProjectId");
 
                     b.ToTable("MyTasks");
                 });
@@ -64,12 +61,10 @@ namespace RevisionFinDeSession.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("MyTaskID")
-                        .HasColumnType("int");
-
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
 
                     b.HasKey("Id");
 
@@ -78,18 +73,18 @@ namespace RevisionFinDeSession.Migrations
 
             modelBuilder.Entity("RevisionFinDeSession.Models.MyTask", b =>
                 {
-                    b.HasOne("RevisionFinDeSession.Models.Project", "Projects")
-                        .WithMany("MyTask")
-                        .HasForeignKey("ProjectsId")
+                    b.HasOne("RevisionFinDeSession.Models.Project", "Project")
+                        .WithMany("MyTasks")
+                        .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Projects");
+                    b.Navigation("Project");
                 });
 
             modelBuilder.Entity("RevisionFinDeSession.Models.Project", b =>
                 {
-                    b.Navigation("MyTask");
+                    b.Navigation("MyTasks");
                 });
 #pragma warning restore 612, 618
         }

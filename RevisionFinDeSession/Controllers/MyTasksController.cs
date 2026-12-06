@@ -25,7 +25,7 @@ namespace RevisionFinDeSession.Controllers
         // GET: Taches/Create
         public IActionResult Create()
         {
-            ViewBag.Projet = new SelectList(_context.Projects .OrderBy(p => p.Name).ToList(), "Id", "Name");
+           ViewBag.ProjetSelectList  = new SelectList(_context.Projects, "Id", "Name");
             return View();
         }
 
@@ -42,6 +42,7 @@ namespace RevisionFinDeSession.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            ViewBag.ProjetSelectList = new SelectList(_context.Projects, "Id", "Name");
             return View(tache);
         }
 

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace RevisionFinDeSession.Models
 {
@@ -7,8 +8,11 @@ namespace RevisionFinDeSession.Models
     {
         public int Id { get; set; }
         [DisplayName("Name")]
+        [StringLength(64, MinimumLength =4)]
         public string Name { get; set; }
-        public int MyTaskID { get; set; }
-        public List< MyTask> MyTask { get; set; }
+        //public int MyTaskID { get; set; }
+        [ValidateNever]
+        public List<MyTask> MyTasks { get; set; }
+       
     }
 }

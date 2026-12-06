@@ -12,7 +12,9 @@ namespace RevisionFinDeSession.Models
         [StringLength(1024, MinimumLength =10)]
         public string Comments { get; set; }
         public DateTime? CompletionDate { get; set; }
-        public int ProjetId { get; set; }
-        public Project Projects { get; set; }
+        public int ProjectId {  get; set; }
+        [ValidateNever]
+        public Project Project { get; set; }
+       
     }
 }
