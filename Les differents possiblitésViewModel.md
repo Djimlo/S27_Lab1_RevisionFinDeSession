@@ -12,3 +12,16 @@
      public SelectList Projects { get; set; }
    }
  }
+
+### Modifier le GET Create
+
+### Avec le ViewModel :
+
+public IActionResult Create()
+{
+    MyTaskViewModel vm = new MyTaskViewModel();
+
+    vm.Projects = new SelectList(_context.Projects, "Id", "Name");
+
+    return View(vm);
+}
