@@ -25,3 +25,13 @@ public IActionResult Create()
 
     return View(vm);
 }
+
+### Maodifier la vue create: @model RevisionFinDeSession.Models.MyTaskViewModel
+
+### Par exemple:
+<input asp-for="MyTask.Name" class="form-control" />
+
+<textarea asp-for="MyTask.Comments" class="form-control"></textarea>
+
+<select asp-for="MyTask.ProjectId" asp-items="Model.Projects">
+</select>
