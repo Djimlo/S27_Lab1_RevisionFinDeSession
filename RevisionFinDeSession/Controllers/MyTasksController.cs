@@ -21,6 +21,52 @@ namespace RevisionFinDeSession.Controllers
             var myTasks = await _context.MyTasks.ToListAsync();
             return View(myTasks);
         }
+        // GET : Complete
+      
+        [HttpGet]
+        public async Task<IActionResult> Complete(int id)
+        {
+            MyTask? m = await _context.MyTasks.FindAsync(id);
+            if (m != null)
+            {
+                m.CompletionDate = DateTime.Now;
+             await   _context.SaveChangesAsync();
+                return Json(m.CompletionDate);
+            }
+            return NotFound("Could not find MyTask with id: " + id);
+        }
+        //// suppression
+        //public async Task<IActionResult> Delete(int? id)
+        //{
+        //    if (id == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    var task = await _context.MyTasks
+        //        .FirstOrDefaultAsync(m => m.Id == id);
+        //    if (task == null)
+        //    {
+        //        return NotFound();
+        //    }
+        //    _context.MyTasks.Remove(task);
+        //    await _context.SaveChangesAsync();
+        //    return Ok();
+        //}
+        // POST: Projets/Delete/5
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var task = await _context.MyTasks.FindAsync(id);
+            if (task != null)
+            {
+                _context.MyTasks.Remove(task);
+                await _context.SaveChangesAsync();
+                return Ok();
+            }
+            return  NotFound();
+            
+        }
 
         // GET: Taches/Create
         public IActionResult Create()
