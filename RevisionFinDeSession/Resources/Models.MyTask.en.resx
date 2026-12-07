@@ -123,7 +123,19 @@
   <data name="CompletionDate" xml:space="preserve">
     <value>Completed On</value>
   </data>
+  <data name="Djim" xml:space="preserve">
+    <value>Djim, this field cannot be empty</value>
+  </data>
+  <data name="longeur" xml:space="preserve">
+    <value>{0} This field must be  {2} et {1}</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Name</value>
+  </data>
+  <data name="pratiquer" xml:space="preserve">
+    <value>{0} This field must be  {2} et {1}</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>This field cannot be empty</value>
   </data>
 </root>
