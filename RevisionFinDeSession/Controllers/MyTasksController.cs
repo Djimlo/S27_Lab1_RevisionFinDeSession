@@ -1,8 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 using RevisionFinDeSession.Data;
 using RevisionFinDeSession.Models;
+using System.Reflection.Metadata;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace RevisionFinDeSession.Controllers
 {
@@ -65,8 +68,51 @@ namespace RevisionFinDeSession.Controllers
                 return Ok();
             }
             return  NotFound();
-            
+
         }
+        // si on nous demandé de faire l'action Détail, voici ce qu'on aurait pu faire:
+        //[HttpGet]
+        //public async Task<IActionResult> Details(int id)
+        //{
+        //    MyTask? task = await _context.MyTasks
+        //        .Include(t => t.Project)
+        //        .FirstOrDefaultAsync(t => t.Id == id);
+
+        //    if (task == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    return PartialView("_Details", task);
+        //}
+
+        // 2 eme étape : créer la vue partielle(Views/MyTasks/_Details.cshtml)
+        // avec par exemple :
+        //@model MyTask
+
+        //<h4>@Model.Name</h4>
+
+        //<p>Commentaires : @Model.Comments</p>
+
+        //<p>Date de complétion : @Model.CompletionDate</p>
+
+        //<p>Projet : @Model.Project?.Name</p>
+
+        // 3 eme étape : AJAX dans Index.cshtml:
+        //$(".details").click(function () {
+        //    let bouton = $(this);
+        //    let id = bouton.attr("taskId");
+
+        //    // AJAX
+        //});
+
+        // Appel AJAX
+        //    $.get('/MyTasks/Details', { "id": id }, function(result)
+        //    {
+        //      $("#content").html(result);
+        //       let modal = new bootstrap.Modal(document.getElementById("showmodal"));
+        //        modal.show();
+    //    });
 
         // GET: Taches/Create
         public IActionResult Create()
