@@ -35,3 +35,14 @@ public IActionResult Create()
 
 <select asp-for="MyTask.ProjectId" asp-items="Model.Projects">
 </select>
+
+### avec viewData
+public IActionResult Create()
+{
+    ViewData["ProjetSelectList"] = new SelectList(_context.Projects, "Id", "Name");
+    return View();
+}
+### dans la vue:
+<select asp-for="ProjectId"
+        asp-items="@(ViewData["ProjetSelectList"] as SelectList)">
+</select>
